@@ -1,0 +1,55 @@
+# Password Checker - by Naden Alqarni
+import secrets
+import string
+
+password = input()
+symbols = "!@#$%&*_"
+common = ["password", "12345678", "qwerty123", "naden123"]
+
+score = 0
+tips = []
+
+if len(password) >= 12:
+    score += 1
+else:
+    tips.append("طوليها إلى 12 على الأقل")
+
+if any(c.isupper() for c in password):
+    score += 1
+else:
+    tips.append("ضيفي حرف كبير")
+
+if any(c.islower() for c in password):
+    score += 1
+else:
+    tips.append("ضيفي حرف صغير")
+
+if any(c.isdigit() for c in password):
+    score += 1
+else:
+    tips.append("ضيفي رقم")
+
+if any(c in symbols for c in password):
+    score += 1
+else:
+    tips.append("ضيفي رمز")
+
+if password.lower() in common:
+    score = 0
+    tips.append("هذي كلمة مشهورة، غيريها")
+
+if score == 5:
+    print("قوية")
+elif score >= 3:
+    print("متوسطة")
+else:
+    print("ضعيفة")
+
+for tip in tips:
+    print(tip)
+
+groups = [string.ascii_uppercase, string.ascii_lowercase, string.digits, symbols]
+new = [secrets.choice(g) for g in groups]
+new += [secrets.choice("".join(groups)) for i in range(12)]
+secrets.SystemRandom().shuffle(new)
+print("اقتراح:", "".join(new))
